@@ -1,0 +1,32 @@
+{
+  "actualizado": "2026-12-02",
+  "torneo": "TNAC Prejuvenil Sub 16",
+  "organizador": "Federación Dominicana de Fútbol",
+  "temporada": "2026/2027",
+  "fase": "1ª Fase",
+  "grupo": "Zona Este",
+  "enlace": "https://copafacil.com/-o12mj@02hd",
+  "nuestro": "Real Romana",
+
+  "tabla": [
+    { "equipo": "Downtown Soccer",    "pj": 5, "g": 5, "e": 0, "p": 0, "gf": 14, "gc": 0,  "pts": 15 },
+    { "equipo": "Real Romana",        "pj": 5, "g": 2, "e": 1, "p": 2, "gf": 9,  "gc": 6,  "pts": 7 },
+    { "equipo": "Atlético Romana Jr", "pj": 4, "g": 1, "e": 1, "p": 2, "gf": 5,  "gc": 6,  "pts": 4 },
+    { "equipo": "Punta Cana FC",      "pj": 3, "g": 1, "e": 0, "p": 2, "gf": 6,  "gc": 10, "pts": 3 },
+    { "equipo": "EF Jean Anubis",     "pj": 4, "g": 1, "e": 0, "p": 3, "gf": 5,  "gc": 11, "pts": 3 },
+    { "equipo": "Rosario FC",         "pj": 3, "g": 1, "e": 0, "p": 2, "gf": 1,  "gc": 7,  "pts": 3 }
+  ],
+
+  "partidos": [
+    { "fecha": "2026-11-01", "hora": "10:00", "local": "EF Jean Anubis",  "visitante": "Real Romana",        "gl": 0, "gv": 4, "sede": "El Seibo" },
+    { "fecha": "2026-11-07", "hora": "10:00", "local": "Rosario FC",      "visitante": "Real Romana",        "gl": 1, "gv": 0, "sede": "La Romana" },
+    { "fecha": "2026-11-14", "hora": "10:00", "local": "Punta Cana FC",   "visitante": "Real Romana",        "gl": 2, "gv": 3, "sede": "Colegio PCIS, Punta Cana" },
+    { "fecha": "2026-11-22", "hora": "10:00", "local": "Real Romana",     "visitante": "Atlético Romana Jr", "gl": 2, "gv": 2, "sede": "La Estación" },
+    { "fecha": "2026-11-27", "hora": "19:00", "local": "Real Romana",     "visitante": "Downtown Soccer",    "gl": 0, "gv": 1, "sede": "La Estación" },
+    { "fecha": null, "hora": null, "local": "Real Romana",        "visitante": "EF Jean Anubis",  "gl": null, "gv": null, "sede": null },
+    { "fecha": null, "hora": null, "local": "Real Romana",        "visitante": "Rosario FC",      "gl": null, "gv": null, "sede": null },
+    { "fecha": null, "hora": null, "local": "Real Romana",        "visitante": "Punta Cana FC",   "gl": null, "gv": null, "sede": null },
+    { "fecha": null, "hora": null, "local": "Atlético Romana Jr", "visitante": "Real Romana",     "gl": null, "gv": null, "sede": null },
+    { "fecha": null, "hora": null, "local": "Downtown Soccer",    "visitante": "Real Romana",     "gl": null, "gv": null, "sede": null }
+  ]
+}

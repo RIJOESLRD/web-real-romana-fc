@@ -1,0 +1,32 @@
+{
+  "torneos": [
+    {
+      "nombre": "Liga del Este",
+      "detalle": "IX Edición · Premier, Super Copa y Primera",
+      "organizador": "Liga del Este",
+      "estado": "en-curso",
+      "fechas": "Temporada 2026/27",
+      "ir": "#liga",
+      "boton": "Ver tablas"
+    },
+    {
+      "nombre": "TNAC Prejuvenil Sub 16",
+      "detalle": "1ª Fase · Zona Este",
+      "organizador": "Federación Dominicana de Fútbol",
+      "estado": "en-curso",
+      "fechas": "Temporada 2026/27",
+      "ir": "#federacion",
+      "boton": "Ver posición"
+    },
+    {
+      "nombre": "Torneo Internacional MIC",
+      "detalle": "Torneo internacional de fútbol base",
+      "organizador": "MIC",
+      "estado": "proximo",
+      "fechas": "Julio 2027",
+      "ir": "#mic",
+      "boton": "Más información",
+      "destacado": true
+    }
+  ]
+}

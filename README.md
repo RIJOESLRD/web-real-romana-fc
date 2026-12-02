@@ -11,7 +11,7 @@ Identidad: azul-romana, rojo y dorado · Jost (Futura) y Open Sans · valores de
 | `equipos.html` | Programas (Formación / Alto Rendimiento), equipos y fútbol femenino |
 | `la-estacion.html` | Instalaciones, galería y mapa |
 | `inscribete.html` | Pasos, buscador de categoría y formulario de inscripción |
-| `competiciones.html` | Así va El Tren: tablas, resultados y agenda de la Liga del Este (en vivo) y TNAC de la Federación |
+| `competiciones.html` | Así va El Tren: Liga del Este (en vivo), TNAC de la Federación y MIC 2027 |
 | `donar.html` | Apoya: Padrino de un sueño, patrocinios y donaciones |
 | `contacto.html` | Datos de contacto, formulario y mapa |
 | `404.html` | Página no encontrada |
@@ -25,8 +25,27 @@ Los formularios no necesitan servidor: arman el mensaje y abren WhatsApp con el 
   Muestra el resumen, la posición de cada equipo, la agenda, los últimos resultados, las tablas por categoría y los goleadores.
   El inicio muestra los 3 últimos resultados.
 - El club se identifica con `COMP.clubId` (`"1966"` = Academia Real Romana en Dribbli), al inicio de `js/competiciones.js`.
-- **Federación (TNAC):** se incrusta la página de Copa Fácil `https://copafacil.com/-o12mj@02hd`. Para otra temporada o torneo,
-  cambia ese enlace en `competiciones.html` (el `iframe` y el botón "Abrir en Copa Fácil").
+- **Federación (TNAC):** se actualiza **a mano** en `data/federacion.json` (Copa Fácil no publica sus datos para otras webs).
+
+### Cómo actualizar la Federación después de cada partido (2 minutos)
+1. En GitHub abre `data/federacion.json` y pulsa el lápiz ✏️ (Edit).
+2. En `"partidos"`, busca el partido que se jugó y cambia `null` por los goles:
+   `"gl"` = goles del equipo local, `"gv"` = goles del visitante. Si ya tiene fecha, pon también `"fecha": "2026-12-06"`,
+   `"hora"` y `"sede"` (las fechas van entre comillas, en formato año-mes-día).
+3. En `"tabla"`, copia de Copa Fácil (pestaña **Tabla**, grupo **Zona Este**) los números de cada equipo:
+   `pj` jugados, `g` ganados, `e` empatados, `p` perdidos, `gf` goles a favor, `gc` goles en contra y `pts` puntos.
+   **Deja los equipos en el mismo orden que la tabla de Copa Fácil**: la posición sale de ese orden.
+4. Cambia `"actualizado"` por la fecha de hoy y pulsa **Commit changes**. En 1–2 minutos se ve en la web.
+
+La ficha (posición, puntos, rendimiento y racha) se calcula sola con esos datos.
+Si pasan de fase, cambia `"fase"` y `"grupo"`, reemplaza la `"tabla"` por la del nuevo grupo y añade los nuevos partidos.
+
+### Torneos (Liga del Este, Federación, MIC y otros)
+Las tarjetas de "Dónde compite El Tren" salen de `data/torneos.json`. Para añadir un torneo copia un bloque y cambia:
+`nombre`, `detalle`, `organizador`, `fechas`, `estado` (`"en-curso"`, `"proximo"` o `"finalizado"`), `boton`,
+y `ir` (una sección de la página, por ejemplo `"#mic"`) **o** `enlace` (una web externa).
+Con `"destacado": true` la tarjeta sale en azul. Para quitar un torneo, borra su bloque (cuidado con las comas).
+La sección del **MIC 2027** está en `competiciones.html` (`id="mic"`); la cuenta regresiva usa `data-faltan="2027-07-01"`.
 
 ## Publicar en GitHub Pages
 1. Sube el **contenido de esta carpeta** a la raíz del repositorio (el `index.html` debe quedar en la raíz).
