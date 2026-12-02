@@ -11,12 +11,22 @@ Identidad: azul-romana, rojo y dorado · Jost (Futura) y Open Sans · valores de
 | `equipos.html` | Programas (Formación / Alto Rendimiento), equipos y fútbol femenino |
 | `la-estacion.html` | Instalaciones, galería y mapa |
 | `inscribete.html` | Pasos, buscador de categoría y formulario de inscripción |
+| `competiciones.html` | Así va El Tren: tablas, resultados y agenda de la Liga del Este (en vivo) y TNAC de la Federación |
 | `donar.html` | Apoya: Padrino de un sueño, patrocinios y donaciones |
 | `contacto.html` | Datos de contacto, formulario y mapa |
 | `404.html` | Página no encontrada |
 
 Los botones **"Conviértete en padrino de un sueño"** llevan a https://padrino.realromanafc.com.
 Los formularios no necesitan servidor: arman el mensaje y abren WhatsApp con el texto listo para enviar.
+
+## Competiciones (datos en vivo)
+- **Liga del Este:** `js/competiciones.js` lee cada vez que alguien abre la página el archivo de Dribbli que publica la Liga del Este
+  (`https://ligadeleste.eslrd.com/data/dribbli.json`, se actualiza a diario). No hay que tocar nada cada jornada.
+  Muestra el resumen, la posición de cada equipo, la agenda, los últimos resultados, las tablas por categoría y los goleadores.
+  El inicio muestra los 3 últimos resultados.
+- El club se identifica con `COMP.clubId` (`"1966"` = Academia Real Romana en Dribbli), al inicio de `js/competiciones.js`.
+- **Federación (TNAC):** se incrusta la página de Copa Fácil `https://copafacil.com/-o12mj@02hd`. Para otra temporada o torneo,
+  cambia ese enlace en `competiciones.html` (el `iframe` y el botón "Abrir en Copa Fácil").
 
 ## Publicar en GitHub Pages
 1. Sube el **contenido de esta carpeta** a la raíz del repositorio (el `index.html` debe quedar en la raíz).
