@@ -59,6 +59,12 @@ La sección del **MIC 2027** está en `competiciones.html` (`id="mic"`); la cuen
 - **Colores y tipografías:** variables al inicio de `css/styles.css`.
 - **Datos bancarios para donaciones:** en `donar.html`, apartado "Transferencia bancaria" (Banco Popular, cuenta corriente).
 
+## Patrocinadores
+La banda "Gracias a nuestros patrocinadores" del inicio muestra los logos de `assets/patrocinadores/`
+(`patrocinador-1.svg` … `patrocinador-5.svg`). Se ven en blanco automáticamente sobre el azul del club.
+- **Cambiar un logo:** reemplaza el archivo con el mismo nombre (SVG o PNG con fondo transparente).
+- **Añadir o quitar logos:** pídelo o ajusta la lista `PATROCINADORES` del generador; cada logo es una línea `<li>` en `index.html`.
+
 ## Fotos: cómo cambiar las de ejemplo
 Las fotos actuales son **de ejemplo** (Unsplash, uso libre). Para poner las del club **no hace falta editar código**:
 guarda tu foto en la carpeta `img/` con el nombre indicado (en `.jpg`) y la web la usa sola en lugar de la de ejemplo.
