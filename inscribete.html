@@ -40,7 +40,7 @@
     <div class="cab__miga"><a href="index.html">Inicio</a> / Inscríbete</div>
     <span class="eyebrow">Inscripciones abiertas</span>
     <h1>Todos a bordo</h1>
-    <p>Ven a entrenar con nosotros y conoce nuestra metodología. Completa el formulario y te escribimos por WhatsApp.</p>
+    <p>Ven a entrenar con nosotros. Completa la pre-inscripción y la administración te contactará para confirmar tu cupo.</p>
   </div>
 </section>
 
@@ -50,10 +50,10 @@
       <span class="eyebrow anim">Cómo funciona</span>
       <h2 class="anim" style="--d:0.1s">Inscribirse es fácil</h2>
       <ol class="pasos" style="margin-top:32px">
-        <li class="anim"><h3>Cuéntanos sobre el jugador</h3><p>Completa el formulario con su nombre, año de nacimiento y tus datos de contacto.</p></li>
-        <li class="anim" style="--d:0.1s"><h3>Te escribimos por WhatsApp</h3><p>Te enviamos horarios, cupos disponibles, costos y requisitos de su categoría.</p></li>
-        <li class="anim" style="--d:0.2s"><h3>Ven a conocernos</h3><p>Visítanos en La Estación, conoce al cuerpo técnico y vive un entrenamiento.</p></li>
-        <li class="anim" style="--d:0.3s"><h3>¡Bienvenido a El Tren!</h3><p>Completa la inscripción y empieza a entrenar a todo vapor.</p></li>
+        <li class="anim"><h3>Llena la pre-inscripción</h3><p>Completa el formulario en línea con los datos del jugador y del padre, madre o tutor.</p></li>
+        <li class="anim" style="--d:0.1s"><h3>Espera la confirmación</h3><p>La administración revisa tu solicitud y te contacta para confirmar el cupo en su categoría.</p></li>
+        <li class="anim" style="--d:0.2s"><h3>Realiza el pago</h3><p>Con el cupo confirmado, te indicamos cómo pagar la academia para completar la inscripción.</p></li>
+        <li class="anim" style="--d:0.3s"><h3>¡Bienvenido a El Tren!</h3><p>Ya está inscrito. Empieza a entrenar a todo vapor en La Estación.</p></li>
       </ol>
       <div class="tarjeta mt-48 anim" style="background:var(--crema)">
         <h3>¿Qué incluye?</h3>
@@ -66,21 +66,17 @@
       </div>
     </div>
 
-    <form class="formulario anim anim--der" data-whatsapp="Hola, quiero inscribir a un jugador en la Academia Real Romana FC." id="formulario">
-      <h2>Solicitud de inscripción</h2>
-      <div class="campos">
-        <div class="campo campo--ancho"><label for="jugador">Nombre del jugador</label><input id="jugador" name="jugador" data-etiqueta="Jugador" required autocomplete="off"></div>
-        <div class="campo"><label for="nacimiento">Año de nacimiento</label><input id="nacimiento" name="nacimiento" data-etiqueta="Año de nacimiento" type="number" inputmode="numeric" min="1990" max="2030" required></div>
-        <div class="campo"><label for="categoria">Categoría</label><select id="categoria" name="categoria" data-etiqueta="Categoría"><option>U4</option><option>U6</option><option>U8</option><option>U10</option><option>U12</option><option>U14</option><option>U16</option><option>U18</option><option>Primera</option><option>No lo sé</option></select></div>
-        <div class="campo"><label for="programa">Programa de interés</label><select id="programa" name="programa" data-etiqueta="Programa"><option>Formación</option><option>Alto Rendimiento</option><option>No estoy seguro</option></select></div>
-        <div class="campo"><label for="experiencia">¿Ha jugado antes?</label><select id="experiencia" name="experiencia" data-etiqueta="Experiencia"><option>No, es su primera vez</option><option>Sí, en otra academia o club</option><option>Sí, en la escuela o el barrio</option></select></div>
-        <div class="campo campo--ancho"><label for="tutor">Nombre del padre, madre o tutor</label><input id="tutor" name="tutor" data-etiqueta="Tutor" required autocomplete="name"></div>
-        <div class="campo campo--ancho"><label for="tel-tutor">Teléfono</label><input id="tel-tutor" name="telefono" data-etiqueta="Teléfono" type="tel" required autocomplete="tel" placeholder="809 000 0000"></div>
-        <div class="campo campo--ancho"><label for="comentario">Comentarios (opcional)</label><textarea id="comentario" name="comentario" data-etiqueta="Comentarios" placeholder="Horario preferido, preguntas, etc."></textarea></div>
+    <div class="preinscripcion anim anim--der" id="formulario">
+      <span class="preinscripcion__etiqueta">Paso 1</span>
+      <h2>Pre-inscripción</h2>
+      <p>Llena el formulario de pre-inscripción con los datos del jugador y del padre, madre o tutor. Te toma pocos minutos.</p>
+      <a class="btn btn--rojo btn--grande" href="https://realromanafc.com/inscription/pre-registration" target="_blank" rel="noopener">Llenar formulario de pre-inscripción <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <div class="aviso" role="note">
+        <strong>Importante</strong>
+        <p>Llenar este formulario <b>no garantiza ni completa la inscripción</b>. Una vez enviado, la administración contactará al padre, madre o tutor para confirmar el cupo antes de proceder con el pago de la academia.</p>
       </div>
-      <button class="btn btn--rojo btn--grande" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3Z"/></svg> Enviar por WhatsApp</button>
-      <p class="nota">Se abrirá WhatsApp con tu mensaje listo para enviar. Esta web no guarda tus datos.</p>
-    </form>
+      <p class="nota">¿Tienes dudas? <a data-wa="Hola, tengo una pregunta sobre la inscripción en la Academia Real Romana FC." href="https://wa.me/18097686852">Escríbenos por WhatsApp</a>.</p>
+    </div>
   </div>
 </section>
 
@@ -112,7 +108,7 @@
         <li>Seguimiento de su avance durante la temporada</li>
         <li>Invitación a partidos y eventos de la academia</li>
       </ul>
-      <div class="anim" style="--d:0.4s"><a class="btn btn--dorado btn--grande" data-padrino href="https://padrino.realromanafc.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8Z"/></svg> Conviértete en padrino de un sueño <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="anim" style="--d:0.4s"><a class="btn btn--dorado btn--grande" data-padrino href="https://padrino.realromanafc.com"><span class="corazon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8Z"/></svg></span> Conviértete en padrino de un sueño <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>
   </div>
 </section>
@@ -122,7 +118,7 @@
     <div>
       <a class="marca" href="index.html"><img src="assets/escudo-real-romana.svg" alt="" width="60" height="60"><span>Academia<br>Real Romana FC</span></a>
       <p>Mejores personas a través del deporte. Academia de fútbol formativo y de alto rendimiento en La Romana, República Dominicana.</p>
-      <ul class="redes "><li><a href="https://www.instagram.com/realromanafc/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a></li><li><a href="https://www.tiktok.com/@realromanafc" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6Z"/></svg></a></li><li><a href="https://www.facebook.com/profile.php?id=61561421015190" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.3A21 21 0 0 0 14.6 2C12.2 2 10.6 3.5 10.6 6.2v2.3H8V12h2.6v10H14V12h2.7l.4-3.5H14Z"/></svg></a></li><li><a href="https://www.youtube.com/@RealRomanafc" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15V9l5.8 3-5.8 3Z"/></svg></a></li></ul>
+      <ul class="redes "><li><a href="https://www.instagram.com/realromanafc/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a></li><li><a href="https://www.tiktok.com/@realromanafc" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6Z"/></svg></a></li><li><a href="https://www.facebook.com/profile.php?id=61582504784545" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.3A21 21 0 0 0 14.6 2C12.2 2 10.6 3.5 10.6 6.2v2.3H8V12h2.6v10H14V12h2.7l.4-3.5H14Z"/></svg></a></li><li><a href="https://www.youtube.com/@RealRomanafc" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15V9l5.8 3-5.8 3Z"/></svg></a></li></ul>
     </div>
     <div>
       <h4>Academia</h4>
@@ -133,6 +129,7 @@
         <li><a href="equipos.html">Equipos</a></li>
         <li><a href="competiciones.html">Competiciones</a></li>
         <li><a href="la-estacion.html">La Estación</a></li>
+        <li><a href="la-estacion.html#alquiler">Alquiler de canchas</a></li>
       </ul>
     </div>
     <div>
@@ -148,17 +145,17 @@
       <h4>Contacto</h4>
       <ul>
         <li>Complejo Deportivo La Estación<br>Calle 5ta, Sector Los Camioneros<br>La Romana, Rep. Dom.</li>
-        <li><a href="tel:+18295131547">+1 (829) 513-1547</a></li>
+        <li><a href="tel:+18097686852">+1 (809) 768-6852</a></li>
         <li><a href="mailto:info@realromanafc.com">info@realromanafc.com</a></li>
       </ul>
     </div>
   </div>
   <div class="contenedor pie__base">
-    <span>© <span data-anio>2026</span> Academia Real Romana FC · Liga del Este</span>
+    <span>© <span data-anio>2026</span> Academia Real Romana FC</span>
     <span class="lema">A todo vapor · #ATodoVapor</span>
   </div>
 </footer>
-<a class="flotante" data-wa="Hola, quiero información sobre la Academia Real Romana FC." href="https://wa.me/18295131547"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3Z"/></svg><span>Escríbenos</span></a>
+<a class="flotante" data-wa="Hola, quiero información sobre la Academia Real Romana FC." href="https://wa.me/18097686852"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3Z"/></svg><span>Escríbenos</span></a>
 <script src="js/main.js" defer></script>
 
 

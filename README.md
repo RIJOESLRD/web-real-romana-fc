@@ -9,8 +9,8 @@ Identidad: azul-romana, rojo y dorado · Jost (Futura) y Open Sans · valores de
 | `index.html` | Inicio |
 | `club.html` | Misión, visión, valores ADN, Formación 360°, áreas y cuerpo técnico |
 | `equipos.html` | Programas (Formación / Alto Rendimiento), equipos y fútbol femenino |
-| `la-estacion.html` | Instalaciones, galería y mapa |
-| `inscribete.html` | Pasos, buscador de categoría y formulario de inscripción |
+| `la-estacion.html` | Instalaciones, alquiler de canchas, galería y mapa |
+| `inscribete.html` | Pasos y botón de pre-inscripción (https://realromanafc.com/inscription/pre-registration) |
 | `competiciones.html` | Así va El Tren: Liga del Este (en vivo), TNAC de la Federación y MIC 2027 |
 | `donar.html` | Apoya: Padrino de un sueño, patrocinios y donaciones |
 | `contacto.html` | Datos de contacto, formulario y mapa |
@@ -57,7 +57,7 @@ La sección del **MIC 2027** está en `competiciones.html` (`id="mic"`); la cuen
 - **WhatsApp, correo, enlace de padrinos y Dribbli:** al inicio de `js/main.js` (objeto `CLUB`).
 - **Categorías por año de nacimiento:** al inicio de `js/main.js` (lista `CATEGORIAS`). Actualízala cada temporada.
 - **Colores y tipografías:** variables al inicio de `css/styles.css`.
-- **Datos bancarios para donaciones:** en `donar.html`, busca `Por confirmar`.
+- **Datos bancarios para donaciones:** en `donar.html`, apartado "Transferencia bancaria" (Banco Popular, cuenta corriente).
 
 ## Fotos: cómo cambiar las de ejemplo
 Las fotos actuales son **de ejemplo** (Unsplash, uso libre). Para poner las del club **no hace falta editar código**:

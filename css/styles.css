@@ -749,3 +749,29 @@ p { margin: 0 0 1em; }
 .mic__cuenta { justify-self: center; width: min(320px, 80vw); aspect-ratio: 1; border-radius: 50%; border: 2px solid rgba(192,166,101,.5); outline: 1px solid rgba(192,166,101,.2); outline-offset: 18px; display: grid; place-content: center; text-align: center; }
 .mic__cuenta strong { font-family: var(--f-titulo); font-size: clamp(4.5rem, 10vw, 7rem); line-height: .9; color: #fff; }
 .mic__cuenta span { color: var(--dorado); text-transform: uppercase; letter-spacing: .12em; font-size: .85rem; font-weight: 700; }
+
+/* ═══════════ Ajustes dic. 2026 ═══════════ */
+/* Corazón rojo en "Conviértete en padrino de un sueño" */
+.btn .corazon { display: inline-flex; }
+.btn .corazon svg { color: var(--rojo); fill: var(--rojo); }
+
+/* La Estación: alquiler */
+.alquiler { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.alquiler__item { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16); border-radius: var(--radio-card); padding: 24px; }
+.alquiler__item strong { display: block; font-family: var(--f-titulo); font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1; color: var(--dorado); margin-bottom: 8px; }
+.alquiler__item span { color: rgba(255,255,255,.8); font-size: .95rem; line-height: 1.4; }
+.alquiler__nota { grid-column: 1 / -1; margin: 4px 0 0; font-size: .9rem; color: rgba(255,255,255,.65); }
+
+/* Inscríbete: pre-inscripción */
+.preinscripcion { background: #fff; border: 1px solid var(--linea); border-top: 6px solid var(--azul); border-radius: var(--radio-card); padding: clamp(28px, 4vw, 44px); box-shadow: var(--sombra); position: sticky; top: calc(var(--header-h) + 24px); }
+.preinscripcion h2 { margin: 6px 0 12px; }
+.preinscripcion > p { color: var(--tinta-suave); margin-bottom: 24px; }
+.preinscripcion .btn { width: 100%; justify-content: center; }
+.preinscripcion__etiqueta { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--dorado-texto); }
+.aviso { margin-top: 24px; padding: 18px 20px; border-radius: 12px; background: #FDF3F3; border-left: 4px solid var(--rojo); }
+.aviso strong { display: block; color: var(--rojo); font-family: var(--f-titulo); text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; margin-bottom: 4px; }
+.aviso p { margin: 0; color: var(--tinta); font-size: .97rem; line-height: 1.55; }
+.preinscripcion .nota { margin-top: 18px; text-align: left; }
+.preinscripcion .nota a { color: var(--azul); font-weight: 700; }
+@media (max-width: 960px) { .preinscripcion { position: static; } }
+.copiable { font-family: var(--f-titulo); letter-spacing: .04em; }

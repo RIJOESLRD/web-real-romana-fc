@@ -2,7 +2,7 @@
    ─────────────────────────────────────────────────
    CONFIGURACIÓN: edita estos datos y se actualizan en todo el sitio. */
 const CLUB = {
-  whatsapp: "18295131547",                       // número de WhatsApp sin "+" ni espacios
+  whatsapp: "18097686852",                       // número de WhatsApp sin "+" ni espacios
   email: "info@realromanafc.com",
   padrino: "https://padrino.realromanafc.com",   // landing "Padrino de un sueño"
   dribbli: "",                                   // enlace del club en Dribbli (vacío = se oculta el botón)
