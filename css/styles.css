@@ -796,3 +796,9 @@ html, body { overflow-x: clip; }
 .persona img[src^="img/formadores/"] { filter: none; object-position: 40% top; }
 .persona__ficha { position: relative; z-index: 3; display: inline-block; margin-top: 10px; color: #fff; font-size: .82rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .persona__ficha:hover, .persona__ficha:focus-visible { color: var(--dorado); }
+
+/* Cuerpo técnico: el texto va debajo de la foto para no tapar el rostro */
+.staff .persona { aspect-ratio: auto; display: flex; flex-direction: column; }
+.staff .persona::before { display: none; }
+.staff .persona img { height: auto; aspect-ratio: 640 / 760; }
+.staff .persona__cuerpo { position: relative; padding: 20px 24px 26px; background: var(--azul); flex: 1; }
