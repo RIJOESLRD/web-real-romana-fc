@@ -264,9 +264,9 @@ function marcador(){
   const libre=sinFin();$("cuenta").textContent=libre?total:`${Math.min(balones,META(nivel))}/${META(nivel)}`;document.querySelector("#barra i").style.width=(libre?balones%CADA/CADA*100:Math.min(100,balones/META(nivel)*100))+"%";$("cat").textContent=nombre(nivel);
   $("vidas").innerHTML=Array.from({length:VIDAS},(_,i)=>`<svg viewBox="0 0 24 24" class="${i<vidas?"si":""}"><path d="M12 21C5 15 2 11.500 2 7.800 2 4.800 4.300 3 6.800 3 9 3 11 4.300 12 6.300 13 4.300 15 3 17.200 3 19.700 3 22 4.800 22 7.800 22 11.500 19 15 12 21z"/></svg>`).join("");
 }
-const nombre=n=>n>=CATEGORIAS.length?"Sin fin":n===CATEGORIAS.length-1?"Primera":CATEGORIAS[n];
-function ver(e){estado=e;for(const id of ["portada","inicio","paso","fin","alto"])$(id).hidden=id!==e;$("marcador").hidden=e==="inicio"||e==="portada";$("pista").hidden=!(e==="juego"&&nivel===0&&!gastado);
-  const f={inicio:"jugar",paso:"seguir",fin:"otra",alto:"continuar"}[e];if(f)$(f).focus({preventScroll:true});}
+const nombre=n=>n>=CATEGORIAS.length?"A todo vapor":n===CATEGORIAS.length-1?"Primera":CATEGORIAS[n];
+function ver(e){estado=e;for(const id of ["portada","inicio","paso","fin","alto","top"])$(id).hidden=id!==e;$("marcador").hidden=e==="inicio"||e==="portada"||e==="top";$("pista").hidden=!(e==="juego"&&nivel===0&&!gastado);
+  const f={inicio:"jugar",paso:"seguir",fin:"otra",alto:"continuar",top:"topX"}[e];if(f)$(f).focus({preventScroll:true});}
 function empieza(n){nivel=n;balones=0;obst=[];bolas=[];polvo=[];vuelo=[];vel=0;golpe=0;tTren=0;avisoFinal=0;tren.x=-2000;sigObs=VW*.9;Object.assign(j,{y:0,vy:0,saltos:0,pide:0,dentro:false});marcador();ver("juego");}
 function nueva(){total=0;vidas=VIDAS;enciende();son.pito();empieza(0);}
 function salta(){ if(estado!=="juego")return; j.pide=.13; gastado=true; $("pista").hidden=true; }
@@ -276,10 +276,34 @@ function suma(b){const antes=final(),tramo=Math.floor(balones/CADA);balones+=b.o
 function choque(){vidas--;golpe=1.6;temblor=calma?0:.3;son.golpe();marcador();for(let i=0;i<8;i++)polvo.push({x:j.x,y:SUELO,vx:azar(-120,120),vy:azar(-190,-40),t:.5,r:azar(3,7),c:"#fff"});if(vidas<=0)termina(sinFin());}
 function anota(){if(total<=record)return false;record=total;guarda("atv-record",record);return true;}
 function termina(gana){const nuevo=anota();
-  $("finT").textContent=gana?"¡Llegaste a la última estación!":"¡Buen viaje!";$("finP").textContent=gana?"Completaste de la U4 a Primera y seguiste a todo vapor. Eso es constancia.":MENSAJES[Math.random()*MENSAJES.length|0];
+  $("finT").textContent=gana?"¡Llegaste a la última estación!":"¡Buen viaje!";$("finP").textContent=gana?"Completaste de la U4 a Primera y seguiste sin parar. Eso es constancia.":MENSAJES[Math.random()*MENSAJES.length|0];
   if(nuevo)$("finP").textContent="¡Nuevo récord! "+$("finP").textContent;
   $("donar").textContent=total?`Dona US$${total} por ${total===1?"este balón":`estos ${total} balones`}`:"Apoya con una donación";$("donar").href=DONAR+(total?`?balones=${total}`:"")+"#quiero-donar";
-  $("fB").textContent=total;$("fC").textContent=nombre(nivel);$("fR").textContent=record;ver("fin");}
+  $("fB").textContent=total;$("fC").textContent=nombre(nivel);$("fC").classList.toggle("largo",sinFin());preparaTop();$("fR").textContent=record;ver("fin");}
+/* Top 10 del mes: los datos los maneja top.js */
+const TOP=window.atvTop;
+let volver="inicio", mio="";
+const NOTA="Usa un apodo, no tu nombre completo.";
+function avisaTop(t,mal){$("anotaN").textContent=t;$("anotaN").className=mal?"mal":"";}
+function preparaTop(){$("anotado").hidden=true;$("anota").hidden=!TOP?.activo||!total;$("apodo").value=TOP?.apodo()||"";$("anotaB").disabled=false;avisaTop(NOTA);}
+async function mandaTop(){
+  const b=$("anotaB"),puntos=total;if(b.disabled)return;b.disabled=true;avisaTop("Guardando…");
+  try{const r=await TOP.guarda($("apodo").value,puntos,nombre(nivel));if(estado!=="fin"&&estado!=="top")return;mio=r.id;
+    $("anotaOk").textContent=!r.mejora?`Tu mejor marca del mes sigue siendo ${r.mejor} balones.`:r.puesto===1?"¡Vas en el primer lugar del mes!":r.puesto&&r.puesto<=10?`¡Entraste al Top 10! Vas en el puesto ${r.puesto}.`:r.puesto?`Guardado. Vas en el puesto ${r.puesto}: ¡sigue intentándolo!`:"Guardado. ¡Sigue intentándolo!";
+    $("anota").hidden=true;$("anotado").hidden=false;
+  }catch(e){avisaTop(e instanceof RangeError?e.message:"No se pudo guardar. Revisa tu conexión e intenta otra vez.",true);}
+  b.disabled=false;}
+async function abreTop(){
+  volver=estado;const m=TOP.mes(),l=$("topL");$("topT").textContent=`Top 10 de ${TOP.nombreMes(m)}`;
+  $("topP").textContent=TOP.prueba?"Modo de prueba: solo se guarda en este equipo.":"La tabla empieza de cero cada mes.";
+  const dice=t=>{const n=document.createElement("li");n.className="nada";n.textContent=t;l.replaceChildren(n);};
+  dice("Cargando…");ver("top");
+  try{const f=await TOP.lista(m);
+    if(!f.length)dice("Todavía no hay puntuaciones este mes. ¡Estrena la tabla!");
+    else l.replaceChildren(...f.slice(0,10).map((x,i)=>{const n=document.createElement("li"),p=document.createElement("b"),a=document.createElement("span"),c=document.createElement("small"),b=document.createElement("b");
+      p.textContent=i+1;a.textContent=x.apodo;c.textContent=x.cat;a.append(c);b.textContent=x.balones;n.append(p,a,b);if(x.id===mio)n.className="yo";return n;}));
+    const g0=(await TOP.lista(TOP.mes(1)))[0];if(g0)$("topP").textContent+=` Primer lugar de ${TOP.nombreMes(TOP.mes(1))}: ${g0.apodo}, con ${g0.balones} balones.`;
+  }catch{dice("No se pudo cargar la tabla. Revisa tu conexión e intenta otra vez.");}}
 function llega(){
   const gano=vidas<VIDAS;if(gano){vidas++;marcador();son.bola();} // una vida por parada, hasta el máximo
   $("pasoT").textContent=`Próxima parada: ${nombre(nivel+1)}`;$("pasoP").textContent=`Completaste la ${nombre(nivel)}. Ahora El Tren va más rápido: necesitas ${META(nivel+1)} balones.${gano?" ¡Y recuperaste una vida!":""}`;
@@ -388,11 +412,13 @@ function cuadro(t){const d=Math.min(.05,(t-antes)/1000||0);antes=t;resto+=d;whil
   requestAnimationFrame(cuadro);}
 lienzo.addEventListener("pointerdown",e=>{e.preventDefault();salta();});
 addEventListener("keydown",e=>{ if(["Space","ArrowUp","KeyW"].includes(e.code)&&estado==="juego"){e.preventDefault();if(!e.repeat)salta();}
-  else if(["KeyP","Escape"].includes(e.code)){if(estado==="juego")ver("alto");else if(estado==="alto")ver("juego");} });
+  else if(["KeyP","Escape"].includes(e.code)){if(estado==="juego")ver("alto");else if(estado==="alto")ver("juego");else if(estado==="top"&&e.code==="Escape")ver(volver);} });
 for(const b of document.querySelectorAll("#quien button"))b.onclick=()=>{quien=b.dataset.p;guarda("atv-quien",quien);for(const o of document.querySelectorAll("#quien button"))o.setAttribute("aria-pressed",o===b);};
 if(lee("atv-quien")==="el")document.querySelector('[data-p="el"]').click();
 const bt=(id,f)=>$(id).onclick=e=>{e.currentTarget.blur();f();};
 bt("jugar",nueva);bt("otra",nueva);bt("reiniciar",()=>{anota();nueva();});bt("seguir",()=>empieza(nivel+1));bt("continuar",()=>ver("juego"));bt("pausa",()=>{if(estado==="juego")ver("alto");});
+$("anota").onsubmit=e=>{e.preventDefault();mandaTop();};bt("topX",()=>ver(volver));
+for(const b of document.querySelectorAll("[data-top]")){b.hidden=!TOP?.activo;b.onclick=abreTop;}
 bt("salir",()=>{anota();nivel=0;pintaRecord();ver("portada");});
 bt("entrar",()=>{enciende();son.bola();ver("inicio");});bt("atras",()=>ver("portada"));
 bt("sonido",()=>{mudo=!mudo;guarda("atv-mudo",mudo?1:0);if(sal)sal.gain.value=mudo?0:.5;pintaSonido();});
