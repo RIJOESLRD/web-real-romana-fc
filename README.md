@@ -14,6 +14,7 @@ Identidad: azul-romana, rojo y dorado · Jost (Futura) y Open Sans · valores de
 | `competiciones.html` | Así va El Tren: Liga del Este (en vivo), TNAC de la Federación y MIC 2027 |
 | `donar.html` | Apoya: Padrino de un sueño, patrocinios y donaciones |
 | `contacto.html` | Datos de contacto, formulario y mapa |
+| `juego/` | Juego "A Todo Vapor" (ajustes de dificultad al inicio de `juego/juego.js`) |
 | `404.html` | Página no encontrada |
 
 Los botones **"Conviértete en padrino de un sueño"** llevan a https://padrino.realromanafc.com.
