@@ -27,7 +27,7 @@ const lee = k => { try { return localStorage.getItem(k); } catch { return null; 
 
 /* ---------- estado ---------- */
 let VW=960, VH=540, SUELO=420, escala=1, vertical=false;
-let estado="inicio", quien="ella", nivel=0, balones=0, total=0, vidas=VIDAS, record=+lee("atv-record")||0;
+let estado="portada", quien="ella", nivel=0, balones=0, total=0, vidas=VIDAS, record=+lee("atv-record")||0;
 let dist=0, vel=0, reloj=0, fase=0, golpe=0, temblor=0, sigObs=0, tTren=0, gastado=false;
 let obst=[], bolas=[], polvo=[], vuelo=[];
 let avisoFinal=0;
@@ -261,8 +261,8 @@ function marcador(){
   $("vidas").innerHTML=Array.from({length:VIDAS},(_,i)=>`<svg viewBox="0 0 24 24" class="${i<vidas?"si":""}"><path d="M12 21C5 15 2 11.500 2 7.800 2 4.800 4.300 3 6.800 3 9 3 11 4.300 12 6.300 13 4.300 15 3 17.200 3 19.700 3 22 4.800 22 7.800 22 11.500 19 15 12 21z"/></svg>`).join("");
 }
 const nombre=n=>n===CATEGORIAS.length-1?"Primera":CATEGORIAS[n];
-function ver(e){estado=e;for(const id of ["inicio","paso","fin","alto"])$(id).hidden=id!==e;$("marcador").hidden=e==="inicio";$("pista").hidden=!(e==="juego"&&nivel===0&&!gastado);
-  const f={paso:"seguir",fin:"otra",alto:"continuar"}[e];if(f)$(f).focus({preventScroll:true});}
+function ver(e){estado=e;for(const id of ["portada","inicio","paso","fin","alto"])$(id).hidden=id!==e;$("marcador").hidden=e==="inicio"||e==="portada";$("pista").hidden=!(e==="juego"&&nivel===0&&!gastado);
+  const f={inicio:"jugar",paso:"seguir",fin:"otra",alto:"continuar"}[e];if(f)$(f).focus({preventScroll:true});}
 function empieza(n){nivel=n;balones=0;obst=[];bolas=[];polvo=[];vuelo=[];vel=0;golpe=0;tTren=0;avisoFinal=0;tren.x=-2000;sigObs=VW*.9;Object.assign(j,{y:0,vy:0,saltos:0,pide:0,dentro:false});marcador();ver("juego");}
 function nueva(){total=0;vidas=VIDAS;enciende();son.pito();empieza(0);}
 function salta(){ if(estado!=="juego")return; j.pide=.13; gastado=true; $("pista").hidden=true; }
@@ -289,7 +289,7 @@ function coloca(){ // crea un obstáculo y los balones que lo acompañan
 function avanza(dt){
   reloj+=dt;temblor=Math.max(0,temblor-dt);golpe=Math.max(0,golpe-dt);
   const corre=estado==="juego"||estado==="tren";
-  if(estado==="inicio"){dist+=90*dt;fase+=8*dt;return;}
+  if(estado==="inicio"||estado==="portada"){if(!calma){dist+=150*dt;fase+=10*dt;tren.giro+=150*dt;}return;}
   if(!corre)return;
   const meta=ritmo();avisoFinal=Math.max(0,avisoFinal-dt);
   if(estado==="juego")vel+=(meta-vel)*Math.min(1,dt*2.5);else vel=tTren<1.5?Math.max(0,vel-meta/1.5*dt):0;
@@ -319,9 +319,40 @@ function avanza(dt){
   for(const v of vuelo){v.t+=dt;v.y-=70*dt;}vuelo=vuelo.filter(v=>v.t<.7);
 }
 
+/* ---------- portada ---------- */
+function titulo(cx,cy,k){ // logotipo del juego: la O es un balón que gira
+  g.save();g.translate(cx,cy);g.rotate(-.045);g.scale(k,k);g.lineJoin="round";g.textAlign="left";
+  const F1="italic 800 96px Jost,sans-serif",F2="italic 800 158px Jost,sans-serif",R=58;
+  g.font=F1;const w1=g.measureText("A TODO").width;g.font=F2;const a=g.measureText("VAP").width,b=g.measureText("R").width,w2=a+R*2+b+4,x2=-w2/2,bx=x2+a+R-2,by=62;
+  const capa=(dy,borde,color)=>{g.strokeStyle=g.fillStyle=color;g.lineWidth=borde;
+    g.font=F1;g.strokeText("A TODO",-w1/2-14,-26+dy);g.font=F2;g.strokeText("VAP",x2,118+dy);g.strokeText("R",bx+R+2,118+dy);g.beginPath();g.arc(bx,by+dy,R+borde/2,0,7);g.fill();};
+  capa(13,40,"rgba(8,14,32,.45)");capa(9,38,C.hondo);capa(0,38,C.azul);capa(0,17,"#fff");
+  let t=g.createLinearGradient(0,-96,0,-26);t.addColorStop(0,"#3c5aa6");t.addColorStop(1,C.azul);g.fillStyle=t;g.font=F1;g.fillText("A TODO",-w1/2-14,-26);
+  t=g.createLinearGradient(0,8,0,118);t.addColorStop(0,"#f0434a");t.addColorStop(.55,C.rojo);t.addColorStop(1,"#a3161d");g.fillStyle=t;g.font=F2;g.fillText("VAP",x2,118);g.fillText("R",bx+R+2,118);
+  balon(g,bx,by,R,false,calma?.3:reloj*.9);
+  // cinta
+  g.font="700 25px Jost,sans-serif";const c="De la U4 a Primera",cw=g.measureText(c).width/2+26;
+  poli(g,"#8a7136",-cw-24,150,-cw+14,150,-cw+14,184,-cw-24,184,-cw-10,167);poli(g,"#8a7136",cw+24,150,cw-14,150,cw-14,184,cw+24,184,cw+10,167);
+  caja(g,-cw,142,cw*2,37,5,C.dorado);g.fillStyle=C.hondo;g.textAlign="center";g.fillText(c,0,169);
+  g.restore();
+}
+function portada(){
+  const cx=VW/2,tx=cx-152,n=9;dibujaTren(tx);
+  for(let i=0;i<n;i++){const f=((calma?0:reloj*.3)+i/n)%1;g.globalAlpha=.8*(1-f)*Math.min(1,f*8);circ(g,tx+374-f*190,SUELO-212-f*150,12+f*46,"#fff");}g.globalAlpha=1;
+  const k=vertical?(VW-44)/530:Math.min((SUELO-168)/268,(VW-60)/530,1.25);
+  titulo(cx,vertical?Math.max(250,VH*.27):112*k+14,k);
+  const e=vertical?1.75:1.7,y=vertical?VH-150:VH-16,dx=vertical?150:Math.min(310,VW*.35);
+  const sombraG=(x,w)=>{g.fillStyle="rgba(8,20,30,.28)";g.beginPath();g.ellipse(x,y+2,w,8,0,0,7);g.fill();};
+  const bx=cx-dx+92,bote=calma?0:Math.abs(Math.sin(reloj*5))*34;
+  sombraG(cx-dx,44);sombraG(cx+dx,44);sombraG(bx,24-bote*.2);
+  persona(g,cx-dx,y,"ella",fase,calma?"quieto":"corre",e);persona(g,cx+dx,y,"el",fase+1.7,calma?"quieto":"corre",e);
+  balon(g,bx,y-24-bote,24,false,reloj*4);
+}
+
 function dibuja(){
   g.setTransform(escala,0,0,escala,0,0);if(temblor>0)g.translate(azar(-5,5),azar(-4,4));
   fondo();
+  if(estado==="portada"){portada();return;}
   if(estado==="inicio"){const x=VW*(vertical?.5:.7);dibujaTren(x);return;}
   if(tren.x>-600&&(estado==="tren"||estado==="paso"))dibujaTren(tren.x);
   for(const o of obst)o.k.d(o);
@@ -353,12 +384,13 @@ for(const b of document.querySelectorAll("#quien button"))b.onclick=()=>{quien=b
 if(lee("atv-quien")==="el")document.querySelector('[data-p="el"]').click();
 const bt=(id,f)=>$(id).onclick=e=>{e.currentTarget.blur();f();};
 bt("jugar",nueva);bt("otra",nueva);bt("reiniciar",nueva);bt("seguir",()=>empieza(nivel+1));bt("continuar",()=>ver("juego"));bt("pausa",()=>{if(estado==="juego")ver("alto");});
-bt("salir",()=>{nivel=0;pintaRecord();ver("inicio");});
+bt("salir",()=>{nivel=0;pintaRecord();ver("portada");});
+bt("entrar",()=>{enciende();son.bola();ver("inicio");});bt("atras",()=>ver("portada"));
 bt("sonido",()=>{mudo=!mudo;guarda("atv-mudo",mudo?1:0);if(sal)sal.gain.value=mudo?0:.5;pintaSonido();});
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&estado==="juego")ver("alto");});
 function pintaRecord(){$("record").textContent=record?`Tu récord: ${record} balones`:"";}
 pintaSonido();pintaRecord();
-if(document.fonts)document.fonts.ready.then(()=>{capas={};});
+if(document.fonts){document.fonts.load("italic 800 90px Jost");document.fonts.ready.then(()=>{capas={};});}
 // para pruebas: window.atv.estado()
 window.atv={estado:()=>({estado,nivel,balones,total,vidas,vel,y:j.y,x:j.x,obst:obst.map(o=>[o.t,o.x-j.x]),VW,VH}),salta,avanza,dibuja};
 requestAnimationFrame(cuadro);

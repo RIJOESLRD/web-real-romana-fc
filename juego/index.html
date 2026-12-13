@@ -9,7 +9,7 @@
 <meta property="og:title" content="A Todo Vapor · El juego de Real Romana FC">
 <meta property="og:description" content="Salta conos, vallas y charcos, recoge balones y súbete a El Tren, de la U4 a Primera. El juego de la Academia Real Romana FC.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://rijoeslrd.github.io/web-real-romana-fc/img/juego.jpg">
+<meta property="og:image" content="https://rijoeslrd.github.io/web-real-romana-fc/img/juego-portada.jpg">
 <link rel="icon" href="img/escudo-real-romana.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,9 +44,18 @@ button.linea,a.b.linea{background:transparent;box-shadow:inset 0 0 0 2px rgba(25
 .pantalla{position:fixed;inset:0;display:grid;overflow-y:auto;padding:16px}
 #inicio{background:linear-gradient(90deg,rgba(15,26,54,.96) 34%,rgba(15,26,54,0) 64%);align-items:center}
 #inicio>div{width:min(480px,100%);margin-left:clamp(0px,5vw,90px)}
-#inicio .club{color:#fff;text-decoration:none;width:max-content;max-width:100%;display:flex;align-items:center;gap:12px;font:500 16px/1.2 var(--t)}
-#inicio .club img{height:62px}
-h1{font:italic 800 clamp(48px,11vw,92px)/.88 var(--t);margin:14px 0 12px;text-transform:uppercase;letter-spacing:-.01em}
+.club{color:#fff;text-decoration:none;display:flex;align-items:center;gap:12px;font:500 16px/1.2 var(--t)}
+.club img{height:62px}
+#portada{position:fixed;inset:0;pointer-events:none}#portada>*{pointer-events:auto}
+#portada .club{position:absolute;left:14px;top:12px;background:rgba(15,26,54,.8);border-radius:12px;padding:7px 14px 7px 9px;font-size:14px}#portada .club img{height:46px}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;font:italic 800 20px var(--t)}
+#portada .pie{position:absolute;left:50%;bottom:max(22px,4vh);translate:-50% 0}
+.gordo{font:800 clamp(26px,4.4vmin + 8px,38px)/1 var(--t);text-transform:uppercase;gap:12px;min-height:72px;padding:14px 40px 16px 30px;border:4px solid #fff;border-radius:999px;background:linear-gradient(#ee4249,var(--rojo) 55%,#b3181f);box-shadow:0 7px 0 #7d0f15,0 16px 26px rgba(8,14,32,.45);animation:late 1.8s ease-in-out infinite}
+.gordo svg{width:1em;height:1em;fill:#fff}.gordo:hover{filter:brightness(1.08);background:linear-gradient(#ee4249,var(--rojo) 55%,#b3181f)}.gordo:active{transform:translateY(5px);box-shadow:0 2px 0 #7d0f15}
+@keyframes late{50%{scale:1.045}}
+@media(prefers-reduced-motion:reduce){.gordo{animation:none}}
+#inicio h2{font:italic 800 clamp(40px,8vw,68px)/.92 var(--t);margin:16px 0 12px}
+#atras{padding:8px 16px;min-height:44px;font-size:16px}
 #inicio p{margin:0 0 14px;max-width:40ch}
 #quien{display:flex;gap:12px;margin-bottom:14px;border:0;padding:0}
 #quien button{flex:1;max-width:170px;flex-direction:column;background:#33477c;padding:6px 8px 10px}
@@ -72,7 +81,7 @@ h1{font:italic 800 clamp(48px,11vw,92px)/.88 var(--t);margin:14px 0 12px;text-tr
  #inicio{align-items:start;background:linear-gradient(180deg,rgba(15,26,54,.96) 46%,rgba(15,26,54,0) 63%)}#inicio>div{margin:0}.cifras{gap:18px}.cifras b{font-size:30px}
 }
 @media(max-height:480px){
- h1{font-size:44px;margin:6px 0}#inicio .club img{height:40px}#inicio p{font-size:14px;margin-bottom:8px}
+ #inicio h2{font-size:36px;margin:8px 0}#portada .club span{display:none}#portada .club{padding:6px}.gordo{min-height:58px;padding-block:8px 10px}#inicio p{font-size:14px;margin-bottom:8px}
  #quien{margin-bottom:8px}#quien canvas{width:72px;height:80px}#inicio{padding-block:8px}#inicio>div{width:min(430px,100%)}
  #jugar{min-height:48px}.ficha{padding:14px 20px;width:min(560px,100%)}.ficha p,.cifras{margin-bottom:10px}.cifras b{font-size:28px}
 }
@@ -91,16 +100,22 @@ h1{font:italic 800 clamp(48px,11vw,92px)/.88 var(--t);margin:14px 0 12px;text-tr
 </div>
 <div id="pista" hidden>Toca la pantalla o pulsa espacio para saltar</div>
 
-<section class="pantalla" id="inicio">
+<section id="portada">
+  <a class="club" href="../index.html" aria-label="Volver a la web de la Academia Real Romana FC"><img src="img/escudo-real-romana.svg" alt="Escudo de la Academia Real Romana FC"><span>Real Romana FC<br><u>Volver a la web</u></span></a>
+  <h1>A Todo Vapor</h1>
+  <div class="pie"><button class="rojo gordo" id="entrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15a1 1 0 0 0 1.500.900l12-7.500a1 1 0 0 0 0-1.800l-12-7.500A1 1 0 0 0 7 4.500z"/></svg>Jugar</button></div>
+</section>
+
+<section class="pantalla" id="inicio" hidden>
   <div>
-    <a class="club" href="../index.html" aria-label="Volver a la web de la Academia Real Romana FC"><img src="img/escudo-real-romana.svg" alt="Escudo de la Academia Real Romana FC"><span>Academia Real Romana FC<br><u>Volver a la web</u></span></a>
-    <h1>A todo vapor</h1>
+    <button class="linea" id="atras">← Portada</button>
+    <h2>Elige tu jugador</h2>
     <p>Recoge balones, salta los obstáculos y súbete a El Tren. ¿Llegarás de la U4 a Primera?</p>
     <div id="quien" role="group" aria-label="Elige tu personaje">
       <button data-p="ella" aria-pressed="true"><canvas width="300" height="336"></canvas>Chispa</button>
       <button data-p="el" aria-pressed="false"><canvas width="300" height="336"></canvas>Vapor</button>
     </div>
-    <div class="acc"><button class="rojo" id="jugar">Jugar</button><span id="record"></span></div>
+    <div class="acc"><button class="rojo" id="jugar">¡A correr!</button><span id="record"></span></div>
   </div>
 </section>
 
@@ -122,6 +137,6 @@ h1{font:italic 800 clamp(48px,11vw,92px)/.88 var(--t);margin:14px 0 12px;text-tr
   <h2>Parada breve</h2><p>El Tren te espera.</p>
   <div class="acciones"><button class="rojo" id="continuar">Continuar</button><button id="reiniciar">Empezar de nuevo</button><button class="linea" id="salir">Salir</button></div>
 </div></section>
-<script src="juego.js"></script>
+<script src="juego.js?v=2"></script>
 </body>
 </html>
