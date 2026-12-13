@@ -135,6 +135,22 @@ if (otroMonto) {
       otroMonto.required = esOtro;
     })
   );
+  // Desde el juego (donar.html?balones=54): propone un dólar por balón
+  const balones = Number(new URLSearchParams(location.search).get("balones"));
+  if (Number.isInteger(balones) && balones > 0 && balones < 10000) {
+    const otro = document.getElementById("m5");
+    otro.checked = true;
+    otro.dispatchEvent(new Event("change"));
+    otroMonto.value = `US$${balones}`;
+    const cuantos = balones === 1 ? "1 balón" : `${balones} balones`;
+    document.getElementById("d-msg").value = `Recogí ${cuantos} en el juego A Todo Vapor y dono un dólar por cada uno.`;
+    const aviso = document.createElement("p");
+    aviso.setAttribute("role", "status");
+    aviso.textContent = `¡Recogiste ${cuantos}! Te proponemos US$${balones}, un dólar por balón. Puedes cambiar el monto.`;
+    otroMonto.form.querySelector("h2").after(aviso);
+    const bajar = () => otroMonto.form.scrollIntoView({ behavior: "instant", block: "start" });
+    if (document.readyState === "complete") bajar(); else addEventListener("load", bajar, { once: true });
+  }
 }
 
 // Contadores animados

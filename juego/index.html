@@ -71,6 +71,7 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);m
 .cifras{display:flex;justify-content:center;gap:34px;margin:0 0 16px}
 .cifras b{display:block;font:800 38px/1 var(--t);color:var(--azul)}.cifras span{font-size:14px}
 .acciones{display:grid;gap:10px;grid-template-columns:1fr 1fr}.acciones>:first-child{grid-column:1/-1}
+.dona{grid-column:1/-1;display:grid;gap:5px}.dona small{font-size:13px;line-height:1.35}.ficha a.dorado{background:var(--dorado);color:var(--hondo)}.ficha a.dorado:hover{background:#d0b878}
 .marca{grid-column:1/-1;min-height:44px;display:grid;place-items:center;color:var(--azul);font-weight:600;text-underline-offset:3px}.ficha .marca:focus-visible,.ficha button:focus-visible,.ficha a:focus-visible{outline-color:var(--dorado)}
 #ruta{display:flex;justify-content:space-between;list-style:none;margin:0 0 20px;padding:0;position:relative;font:700 13px/1 var(--t);color:#5d6579}
 #ruta::before{content:"";position:absolute;left:8px;right:8px;top:7px;height:3px;background:#cfc8b8}
@@ -128,6 +129,7 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);m
   <h2 id="finT"></h2><p id="finP"></p>
   <div class="cifras"><div><b id="fB"></b><span>balones</span></div><div><b id="fC"></b><span>categoría</span></div><div><b id="fR"></b><span>tu récord</span></div></div>
   <div class="acciones"><button class="rojo" id="otra">Jugar de nuevo</button>
+  <div class="dona"><a class="b dorado" id="donar" href="../donar.html">Haz una donación</a><small>Cada balón, un dólar para los sueños de nuestros niños. Si eres menor, pídeselo a un adulto.</small></div>
   <a class="b" href="../inscribete.html">Inscríbete</a>
   <a class="b linea" href="https://padrino.realromanafc.com" target="_blank" rel="noopener">Apadrina un sueño</a>
   <a class="marca" href="https://wa.me/18097686852?text=Hola%2C%20represento%20a%20una%20empresa%20y%20quiero%20conocer%20las%20opciones%20de%20patrocinio%20de%20la%20Academia%20Real%20Romana%20FC." target="_blank" rel="noopener">¿Tu marca aquí? Escríbenos</a></div>
@@ -137,6 +139,6 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);m
   <h2>Parada breve</h2><p>El Tren te espera.</p>
   <div class="acciones"><button class="rojo" id="continuar">Continuar</button><button id="reiniciar">Empezar de nuevo</button><button class="linea" id="salir">Salir</button></div>
 </div></section>
-<script src="juego.js?v=2"></script>
+<script src="juego.js?v=27bb4896"></script>
 </body>
 </html>

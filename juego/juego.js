@@ -1,10 +1,12 @@
 /* A Todo Vapor: juego de la Academia Real Romana FC. Ajustes rápidos aquí arriba. */
 {
 const CATEGORIAS = ["U4","U6","U8","U10","U12","U14","U16","U18","1ra"];
-const META = n => 25 + n * 4;            // balones por nivel
+const META = n => n >= CATEGORIAS.length ? Infinity : 25 + n * 4; // balones por nivel; después de Primera no hay meta
 const VELOCIDAD = n => 310 + n * 30 + Math.max(0, n - 5) * 20; // píxeles por segundo; U16, U18 y Primera aceleran más
 const TRAMO_FINAL = .75;                 // desde aquí (75 % de los balones) El Tren acelera
 const ACELERON = n => 1.15 + n * .01;    // cuánto acelera en ese tramo
+const CADA = 25;                         // en el viaje sin fin, acelera cada tantos balones
+const SIN_FIN = b => Math.min(1000, 640 + Math.floor(b / CADA) * 30); // velocidad del viaje sin fin
 const VIDAS = 3;
 const MENSAJES = [
   "Cada caída es parte del proceso. Levántate y vuelve a intentarlo.",
@@ -18,6 +20,7 @@ const CIELOS = [
   {cielo:["#070d24","#1b2c62","#4a5a97"],sol:"#f6f1dc",nube:"rgba(150,165,215,.28)",cerro:"#1d2a57",mar:"#2c4180",tinte:"rgba(10,18,60,.52)",pasto:["#1f6a43","#1a5d3a"],sy:.25,noche:1},
   {cielo:["#2f86d6","#86c5ee","#e2f4f7"],sol:"#fff6c8",nube:"rgba(255,255,255,.92)",cerro:"#5d9c8a",mar:"#2fa3b8",tinte:"rgba(255,255,255,0)",pasto:["#3fa355","#37954c"],sy:.2}
 ];
+const DONAR = document.getElementById("donar").href;
 const $ = id => document.getElementById(id);
 const lienzo = $("lienzo"), g = lienzo.getContext("2d");
 const calma = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -30,9 +33,10 @@ let VW=960, VH=540, SUELO=420, escala=1, vertical=false;
 let estado="portada", quien="ella", nivel=0, balones=0, total=0, vidas=VIDAS, record=+lee("atv-record")||0;
 let dist=0, vel=0, reloj=0, fase=0, golpe=0, temblor=0, sigObs=0, tTren=0, gastado=false;
 let obst=[], bolas=[], polvo=[], vuelo=[];
-let avisoFinal=0;
+let avisoFinal=0, avisoTexto="";
+const sinFin=()=>nivel>=CATEGORIAS.length;
 const final=()=>balones>=META(nivel)*TRAMO_FINAL;
-const ritmo=()=>VELOCIDAD(nivel)*(vertical?.88:1)*(final()?ACELERON(nivel):1);
+const ritmo=()=>(sinFin()?SIN_FIN(balones):VELOCIDAD(nivel))*(vertical?.88:1)*(final()?ACELERON(nivel):1);
 const j={y:0,vy:0,saltos:0,coyote:0,pide:0,dentro:false,x:200};
 const tren={x:-900,giro:0};
 
@@ -257,24 +261,29 @@ function pintaSonido(){$("sonido").setAttribute("aria-label",mudo?"Poner sonido"
 
 /* ---------- reglas ---------- */
 function marcador(){
-  $("cuenta").textContent=`${Math.min(balones,META(nivel))}/${META(nivel)}`;document.querySelector("#barra i").style.width=Math.min(100,balones/META(nivel)*100)+"%";$("cat").textContent=nombre(nivel);
+  const libre=sinFin();$("cuenta").textContent=libre?total:`${Math.min(balones,META(nivel))}/${META(nivel)}`;document.querySelector("#barra i").style.width=(libre?balones%CADA/CADA*100:Math.min(100,balones/META(nivel)*100))+"%";$("cat").textContent=nombre(nivel);
   $("vidas").innerHTML=Array.from({length:VIDAS},(_,i)=>`<svg viewBox="0 0 24 24" class="${i<vidas?"si":""}"><path d="M12 21C5 15 2 11.500 2 7.800 2 4.800 4.300 3 6.800 3 9 3 11 4.300 12 6.300 13 4.300 15 3 17.200 3 19.700 3 22 4.800 22 7.800 22 11.500 19 15 12 21z"/></svg>`).join("");
 }
-const nombre=n=>n===CATEGORIAS.length-1?"Primera":CATEGORIAS[n];
+const nombre=n=>n>=CATEGORIAS.length?"Sin fin":n===CATEGORIAS.length-1?"Primera":CATEGORIAS[n];
 function ver(e){estado=e;for(const id of ["portada","inicio","paso","fin","alto"])$(id).hidden=id!==e;$("marcador").hidden=e==="inicio"||e==="portada";$("pista").hidden=!(e==="juego"&&nivel===0&&!gastado);
   const f={inicio:"jugar",paso:"seguir",fin:"otra",alto:"continuar"}[e];if(f)$(f).focus({preventScroll:true});}
 function empieza(n){nivel=n;balones=0;obst=[];bolas=[];polvo=[];vuelo=[];vel=0;golpe=0;tTren=0;avisoFinal=0;tren.x=-2000;sigObs=VW*.9;Object.assign(j,{y:0,vy:0,saltos:0,pide:0,dentro:false});marcador();ver("juego");}
 function nueva(){total=0;vidas=VIDAS;enciende();son.pito();empieza(0);}
 function salta(){ if(estado!=="juego")return; j.pide=.13; gastado=true; $("pista").hidden=true; }
-function suma(b){const antes=final();balones+=b.oro?3:1;total+=b.oro?3:1;son.bola();vuelo.push({x:b.x,y:b.y,t:0,s:b.oro?"+3":"+1"});marcador();if(!antes&&final()&&balones<META(nivel)){avisoFinal=2;son.pito();}
+function suma(b){const antes=final(),tramo=Math.floor(balones/CADA);balones+=b.oro?3:1;total+=b.oro?3:1;son.bola();vuelo.push({x:b.x,y:b.y,t:0,s:b.oro?"+3":"+1"});marcador();if(!antes&&final()&&balones<META(nivel)){avisoFinal=2;avisoTexto="¡A todo vapor!";son.pito();}
+  if(sinFin()&&Math.floor(balones/CADA)>tramo){avisoFinal=2;avisoTexto="¡Más rápido!";son.pito();}
   if(balones>=META(nivel)&&estado==="juego"){estado="tren";tTren=0;tren.x=-560;bolas=[];son.pito();}}
-function choque(){vidas--;golpe=1.6;temblor=calma?0:.3;son.golpe();marcador();for(let i=0;i<8;i++)polvo.push({x:j.x,y:SUELO,vx:azar(-120,120),vy:azar(-190,-40),t:.5,r:azar(3,7),c:"#fff"});if(vidas<=0)termina(false);}
-function termina(gana){if(total>record){record=total;guarda("atv-record",record);}
-  $("finT").textContent=gana?"¡Llegaste a la última estación!":"¡Buen viaje!";$("finP").textContent=gana?"De la U4 a Primera, a todo vapor. Eso es constancia.":MENSAJES[Math.random()*MENSAJES.length|0];
+function choque(){vidas--;golpe=1.6;temblor=calma?0:.3;son.golpe();marcador();for(let i=0;i<8;i++)polvo.push({x:j.x,y:SUELO,vx:azar(-120,120),vy:azar(-190,-40),t:.5,r:azar(3,7),c:"#fff"});if(vidas<=0)termina(sinFin());}
+function anota(){if(total<=record)return false;record=total;guarda("atv-record",record);return true;}
+function termina(gana){const nuevo=anota();
+  $("finT").textContent=gana?"¡Llegaste a la última estación!":"¡Buen viaje!";$("finP").textContent=gana?"Completaste de la U4 a Primera y seguiste a todo vapor. Eso es constancia.":MENSAJES[Math.random()*MENSAJES.length|0];
+  if(nuevo)$("finP").textContent="¡Nuevo récord! "+$("finP").textContent;
+  $("donar").textContent=total?`Dona US$${total} por ${total===1?"tu balón":`tus ${total} balones`}`:"Haz una donación";$("donar").href=DONAR+(total?`?balones=${total}`:"")+"#quiero-donar";
   $("fB").textContent=total;$("fC").textContent=nombre(nivel);$("fR").textContent=record;ver("fin");}
-function llega(){ if(nivel>=CATEGORIAS.length-1)return termina(true);
+function llega(){
   const gano=vidas<VIDAS;if(gano){vidas++;marcador();son.bola();} // una vida por parada, hasta el máximo
   $("pasoT").textContent=`Próxima parada: ${nombre(nivel+1)}`;$("pasoP").textContent=`Completaste la ${nombre(nivel)}. Ahora El Tren va más rápido: necesitas ${META(nivel+1)} balones.${gano?" ¡Y recuperaste una vida!":""}`;
+  if(nivel+1>=CATEGORIAS.length){$("pasoT").textContent="¡Llegaste a Primera!";$("pasoP").textContent=`Ahora empieza el viaje sin fin: no hay meta y cada balón suma a tu récord.${gano?" ¡Y recuperaste una vida!":""} ¿Hasta dónde llegas?`;}
   $("ruta").innerHTML=CATEGORIAS.map((c,i)=>`<li class="${i<=nivel?"ya":i===nivel+1?"va":""}">${c}</li>`).join("");ver("paso");}
 function coloca(){ // crea un obstáculo y los balones que lo acompañan
   const x=VW+90,tipos=nivel<1?["cono","cono","charco"]:nivel<2?["cono","charco","valla"]:["cono","conos","charco","valla"],t=tipos[Math.random()*tipos.length|0];
@@ -360,7 +369,7 @@ function dibuja(){
   if(!j.dentro){sombra(j.x,24+j.y*.06);if(golpe<=0||Math.floor(golpe*11)%2)persona(g,j.x,SUELO+12+j.y,quien,fase,j.y<0?"salto":vel>20?"corre":"quieto");}
   for(const p of polvo){g.globalAlpha=Math.min(.75,p.t*1.4);circ(g,p.x,p.y,p.r,p.c);}g.globalAlpha=1;
   g.textAlign="center";g.font="800 28px Jost,sans-serif";for(const v of vuelo){g.globalAlpha=1-v.t/.7;g.strokeStyle=C.azul;g.lineWidth=6;g.lineJoin="round";g.strokeText(v.s,v.x,v.y-20);g.fillStyle="#fff";g.fillText(v.s,v.x,v.y-20);}g.globalAlpha=1;
-  if(avisoFinal>0&&estado==="juego"){g.globalAlpha=Math.min(1,avisoFinal*2);const y=SUELO-265,e=calma?1:1+.25*Math.max(0,avisoFinal-1.8)*5;g.save();g.translate(VW/2,y);g.scale(e,e);g.font="italic 800 42px Jost,sans-serif";g.lineWidth=12;g.lineJoin="round";g.strokeStyle=C.azul;g.strokeText("¡A todo vapor!",0,0);g.fillStyle="#fff";g.fillText("¡A todo vapor!",0,0);g.restore();g.globalAlpha=1;}
+  if(avisoFinal>0&&estado==="juego"){g.globalAlpha=Math.min(1,avisoFinal*2);const y=SUELO-265,e=calma?1:1+.25*Math.max(0,avisoFinal-1.8)*5;g.save();g.translate(VW/2,y);g.scale(e,e);g.font="italic 800 42px Jost,sans-serif";g.lineWidth=12;g.lineJoin="round";g.strokeStyle=C.azul;g.strokeText(avisoTexto,0,0);g.fillStyle="#fff";g.fillText(avisoTexto,0,0);g.restore();g.globalAlpha=1;}
 }
 
 /* ---------- pantalla y controles ---------- */
@@ -383,8 +392,8 @@ addEventListener("keydown",e=>{ if(["Space","ArrowUp","KeyW"].includes(e.code)&&
 for(const b of document.querySelectorAll("#quien button"))b.onclick=()=>{quien=b.dataset.p;guarda("atv-quien",quien);for(const o of document.querySelectorAll("#quien button"))o.setAttribute("aria-pressed",o===b);};
 if(lee("atv-quien")==="el")document.querySelector('[data-p="el"]').click();
 const bt=(id,f)=>$(id).onclick=e=>{e.currentTarget.blur();f();};
-bt("jugar",nueva);bt("otra",nueva);bt("reiniciar",nueva);bt("seguir",()=>empieza(nivel+1));bt("continuar",()=>ver("juego"));bt("pausa",()=>{if(estado==="juego")ver("alto");});
-bt("salir",()=>{nivel=0;pintaRecord();ver("portada");});
+bt("jugar",nueva);bt("otra",nueva);bt("reiniciar",()=>{anota();nueva();});bt("seguir",()=>empieza(nivel+1));bt("continuar",()=>ver("juego"));bt("pausa",()=>{if(estado==="juego")ver("alto");});
+bt("salir",()=>{anota();nivel=0;pintaRecord();ver("portada");});
 bt("entrar",()=>{enciende();son.bola();ver("inicio");});bt("atras",()=>ver("portada"));
 bt("sonido",()=>{mudo=!mudo;guarda("atv-mudo",mudo?1:0);if(sal)sal.gain.value=mudo?0:.5;pintaSonido();});
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&estado==="juego")ver("alto");});
