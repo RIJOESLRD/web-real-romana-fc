@@ -278,7 +278,7 @@ function anota(){if(total<=record)return false;record=total;guarda("atv-record",
 function termina(gana){const nuevo=anota();
   $("finT").textContent=gana?"¡Llegaste a la última estación!":"¡Buen viaje!";$("finP").textContent=gana?"Completaste de la U4 a Primera y seguiste a todo vapor. Eso es constancia.":MENSAJES[Math.random()*MENSAJES.length|0];
   if(nuevo)$("finP").textContent="¡Nuevo récord! "+$("finP").textContent;
-  $("donar").textContent=total?`Dona US$${total} por ${total===1?"tu balón":`tus ${total} balones`}`:"Haz una donación";$("donar").href=DONAR+(total?`?balones=${total}`:"")+"#quiero-donar";
+  $("donar").textContent=total?`Dona US$${total} por ${total===1?"este balón":`estos ${total} balones`}`:"Apoya con una donación";$("donar").href=DONAR+(total?`?balones=${total}`:"")+"#quiero-donar";
   $("fB").textContent=total;$("fC").textContent=nombre(nivel);$("fR").textContent=record;ver("fin");}
 function llega(){
   const gano=vidas<VIDAS;if(gano){vidas++;marcador();son.bola();} // una vida por parada, hasta el máximo

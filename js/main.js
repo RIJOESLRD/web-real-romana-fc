@@ -143,10 +143,10 @@ if (otroMonto) {
     otro.dispatchEvent(new Event("change"));
     otroMonto.value = `US$${balones}`;
     const cuantos = balones === 1 ? "1 balón" : `${balones} balones`;
-    document.getElementById("d-msg").value = `Recogí ${cuantos} en el juego A Todo Vapor y dono un dólar por cada uno.`;
+    document.getElementById("d-msg").value = `Dono un dólar por balón: ${cuantos} en el juego A Todo Vapor.`;
     const aviso = document.createElement("p");
     aviso.setAttribute("role", "status");
-    aviso.textContent = `¡Recogiste ${cuantos}! Te proponemos US$${balones}, un dólar por balón. Puedes cambiar el monto.`;
+    aviso.textContent = `¡${cuantos} en A Todo Vapor! Te proponemos US$${balones}, un dólar por balón. Puedes cambiar el monto.`;
     otroMonto.form.querySelector("h2").after(aviso);
     const bajar = () => otroMonto.form.scrollIntoView({ behavior: "instant", block: "start" });
     if (document.readyState === "complete") bajar(); else addEventListener("load", bajar, { once: true });
