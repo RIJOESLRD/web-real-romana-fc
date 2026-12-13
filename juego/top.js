@@ -2,7 +2,7 @@
    TOP_URL: dirección de la base de datos de Firebase (Realtime Database), sin barra al final.
    Vacía: en la copia de prueba guarda solo en este equipo; en la web el Top 10 no aparece. */
 {
-const TOP_URL = "";
+const TOP_URL = "https://real-romana-juego-default-rtdb.firebaseio.com";
 const PRUEBA = !TOP_URL && "prueba" in document.documentElement.dataset;
 const MAXIMO = 5000; // igual que en firebase-reglas.json
 const FEAS = /put[ao]|mierd|co[ñn]o|cabr[oó]n|pendej|maric[oó]n|verga|culo|mamag|singar|fuck|shit|bitch/i;

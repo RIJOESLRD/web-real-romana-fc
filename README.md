@@ -17,6 +17,8 @@ Identidad: azul-romana, rojo y dorado · Jost (Futura) y Open Sans · valores de
 | `juego/` | Juego "A Todo Vapor" (ajustes de dificultad al inicio de `juego/juego.js`) |
 | `404.html` | Página no encontrada |
 
+**Top 10 del juego:** los puntajes se guardan en Firebase (proyecto `real-romana-juego`, Realtime Database, `top/AÑO-MES`). Para quitar un apodo, bórralo en la pestaña **Datos**.
+
 Los botones **"Conviértete en padrino de un sueño"** llevan a https://padrino.realromanafc.com.
 Los formularios no necesitan servidor: arman el mensaje y abren WhatsApp con el texto listo para enviar.
 
